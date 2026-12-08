@@ -104,4 +104,4 @@ require (
 	sigs.k8s.io/yaml v1.6.0 // indirect
 )
 
-replace github.com/dexidp/dex/api/v2 => github.com/philips-forks/dex/api/v2 v2.4.1-0.20261110183906-f0f71e17161c
+replace github.com/dexidp/dex/api/v2 => github.com/philips-forks/dex/api/v2 v2.4.1-0.20261205000643-cac77f370e25
