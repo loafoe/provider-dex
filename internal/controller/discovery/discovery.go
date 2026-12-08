@@ -25,7 +25,6 @@ import (
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	xpv1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
 	"github.com/crossplane/crossplane-runtime/v2/pkg/controller"
 	"github.com/crossplane/crossplane-runtime/v2/pkg/event"
 	"github.com/crossplane/crossplane-runtime/v2/pkg/feature"
@@ -33,6 +32,7 @@ import (
 	"github.com/crossplane/crossplane-runtime/v2/pkg/reconciler/managed"
 	"github.com/crossplane/crossplane-runtime/v2/pkg/resource"
 	"github.com/crossplane/crossplane-runtime/v2/pkg/statemetrics"
+	xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 
 	v1 "github.com/crossplane/provider-dex/apis/oauth/v1"
 	apisv1 "github.com/crossplane/provider-dex/apis/v1alpha1"
@@ -216,7 +216,7 @@ func (c *connector) getTLSCredentials(ctx context.Context, tls *apisv1.TLSConfig
 	return creds, nil
 }
 
-func (c *connector) getSecretData(ctx context.Context, ref *xpv1.SecretKeySelector) ([]byte, error) {
+func (c *connector) getSecretData(ctx context.Context, ref *xpv2.SecretKeySelector) ([]byte, error) {
 	secret := &corev1.Secret{}
 	if err := c.kube.Get(ctx, types.NamespacedName{
 		Namespace: ref.Namespace,
@@ -275,7 +275,7 @@ func (c *external) Observe(ctx context.Context, mg resource.Managed) (managed.Ex
 		ClaimsSupported:                   discovery.GetClaimsSupported(),
 	}
 
-	cr.Status.SetConditions(xpv1.Available())
+	cr.Status.SetConditions(xpv2.Available())
 
 	return managed.ExternalObservation{
 		ResourceExists:   true,

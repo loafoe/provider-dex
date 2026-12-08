@@ -22,8 +22,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	xpv1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	xpv2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 // ConnectorParameters are the configurable fields of a Dex Connector.
@@ -43,7 +42,7 @@ type ConnectorParameters struct {
 	// ConfigSecretRef corresponds to the secret key that contains the raw, byte-encoded configuration JSON.
 	// The configuration is specific to the connector type.
 	// +optional
-	ConfigSecretRef *xpv1.SecretKeySelector `json:"configSecretRef,omitempty"`
+	ConfigSecretRef *xpv2.SecretKeySelector `json:"configSecretRef,omitempty"`
 }
 
 // ConnectorObservation are the observable fields of a Dex Connector.
@@ -60,8 +59,8 @@ type ConnectorSpec struct {
 
 // A ConnectorStatus represents the observed state of a Connector.
 type ConnectorStatus struct {
-	xpv1.ResourceStatus `json:",inline"`
-	AtProvider          ConnectorObservation `json:"atProvider,omitempty"`
+	xpv2.ManagedResourceStatus `json:",inline"`
+	AtProvider                 ConnectorObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

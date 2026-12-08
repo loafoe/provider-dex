@@ -22,8 +22,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	xpv1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	xpv2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 // ClientParameters are the configurable fields of a Dex OAuth2 Client.
@@ -40,7 +39,7 @@ type ClientParameters struct {
 	// SecretRef is a reference to a secret containing the client secret.
 	// Takes precedence over Secret if both are specified.
 	// +optional
-	SecretRef *xpv1.SecretKeySelector `json:"secretRef,omitempty"`
+	SecretRef *xpv2.SecretKeySelector `json:"secretRef,omitempty"`
 
 	// RedirectURIs is a list of allowed redirect URIs for the client.
 	// +kubebuilder:validation:Required
@@ -147,8 +146,8 @@ type ClientSpec struct {
 
 // A ClientStatus represents the observed state of a Client.
 type ClientStatus struct {
-	xpv1.ResourceStatus `json:",inline"`
-	AtProvider          ClientObservation `json:"atProvider,omitempty"`
+	xpv2.ManagedResourceStatus `json:",inline"`
+	AtProvider                 ClientObservation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

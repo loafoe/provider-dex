@@ -1,14 +1,13 @@
 package v1alpha1
 
 import (
-	xpv1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	xpv2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
 // A ProviderConfigStatus defines the status of a Provider.
 type ProviderConfigStatus struct {
-	xpv1.ProviderConfigStatus `json:",inline"`
+	xpv2.ProviderConfigStatus `json:",inline"`
 }
 
 // TLSConfig configures TLS for the Dex gRPC connection.
@@ -16,17 +15,17 @@ type TLSConfig struct {
 	// CACert is a reference to a secret containing the CA certificate
 	// to verify the Dex server's certificate.
 	// +optional
-	CACert *xpv1.SecretKeySelector `json:"caCert,omitempty"`
+	CACert *xpv2.SecretKeySelector `json:"caCert,omitempty"`
 
 	// ClientCert is a reference to a secret containing the client certificate
 	// for mTLS authentication.
 	// +optional
-	ClientCert *xpv1.SecretKeySelector `json:"clientCert,omitempty"`
+	ClientCert *xpv2.SecretKeySelector `json:"clientCert,omitempty"`
 
 	// ClientKey is a reference to a secret containing the client private key
 	// for mTLS authentication.
 	// +optional
-	ClientKey *xpv1.SecretKeySelector `json:"clientKey,omitempty"`
+	ClientKey *xpv2.SecretKeySelector `json:"clientKey,omitempty"`
 
 	// InsecureSkipVerify skips TLS certificate verification.
 	// Not recommended for production use.
