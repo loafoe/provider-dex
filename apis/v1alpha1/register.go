@@ -3,8 +3,9 @@ package v1alpha1
 import (
 	"reflect"
 
+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/apimachinery/pkg/runtime"
 	"k8s.io/apimachinery/pkg/runtime/schema"
-	"sigs.k8s.io/controller-runtime/pkg/scheme"
 )
 
 // Package type metadata.
@@ -18,7 +19,7 @@ var (
 	SchemeGroupVersion = schema.GroupVersion{Group: Group, Version: Version}
 
 	// SchemeBuilder is used to add go types to the GroupVersionKind scheme
-	SchemeBuilder = &scheme.Builder{GroupVersion: SchemeGroupVersion}
+	SchemeBuilder = &schemeBuilder{gv: SchemeGroupVersion}
 )
 
 // ProviderConfig type metadata.
@@ -58,4 +59,24 @@ func init() {
 	SchemeBuilder.Register(&ProviderConfigUsage{}, &ProviderConfigUsageList{})
 	SchemeBuilder.Register(&ClusterProviderConfig{}, &ClusterProviderConfigList{})
 	SchemeBuilder.Register(&ClusterProviderConfigUsage{}, &ClusterProviderConfigUsageList{})
+}
+
+// schemeBuilder collects types to register in a Scheme. It replaces the
+// deprecated controller-runtime scheme.Builder.
+type schemeBuilder struct {
+	gv    schema.GroupVersion
+	types []runtime.Object
+}
+
+// Register adds types to the builder.
+func (b *schemeBuilder) Register(objs ...runtime.Object) *schemeBuilder {
+	b.types = append(b.types, objs...)
+	return b
+}
+
+// AddToScheme adds the registered types to s.
+func (b *schemeBuilder) AddToScheme(s *runtime.Scheme) error {
+	s.AddKnownTypes(b.gv, b.types...)
+	metav1.AddToGroupVersion(s, b.gv)
+	return nil
 }
