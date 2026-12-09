@@ -9,4 +9,14 @@ metadata:
     meta.crossplane.io/description: |
       A Crossplane provider to manage Dex IDP resources.
 spec:
-  capabilities: []
+  # safe-start: Crossplane installs the CRD of a managed resource kind only once a
+  # ManagedResourceActivationPolicy activates it, and the controllers wait for
+  # their CRD to exist (see cmd/provider/main.go). Crossplane v2 grants the
+  # RBAC this needs (read on apiextensions.k8s.io CustomResourceDefinitions)
+  # automatically whenever this capability is declared -- there is no
+  # spec.controller.permissionRequests field on this v2 Provider schema to add
+  # it to. Building the package requires a Crossplane CLI that knows about
+  # spec.capabilities (build/ submodule pinned to a commit with
+  # CROSSPLANE_CLI_VERSION >= v2), or it gets silently dropped on build.
+  capabilities:
+    - safe-start

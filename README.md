@@ -17,6 +17,26 @@
 - Dex must use a storage backend that supports the gRPC API (e.g. `sqlite`, `postgres`, `mysql`)
   - The Kubernetes storage backend does **not** support the gRPC API for client/connector management
 
+## Installing only the kinds you use
+
+The provider declares Crossplane's `safe-start` capability. By default Crossplane
+activates every kind, as before. A cluster that starts Crossplane with
+`provider.defaultActivations` set to an empty list gets only the kinds a
+`ManagedResourceActivationPolicy` names, and each controller starts once the CRD
+of its kind exists:
+
+```yaml
+apiVersion: apiextensions.crossplane.io/v1alpha1
+kind: ManagedResourceActivationPolicy
+metadata:
+  name: dex
+spec:
+  activate:
+    - clients.oauth.dex.crossplane.io
+    - connectors.oauth.dex.crossplane.io
+    - discoveries.oauth.dex.crossplane.io
+```
+
 ## Resources
 
 ### Connector
